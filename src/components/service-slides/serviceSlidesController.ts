@@ -19,6 +19,8 @@ type TrackDestination = {
   owner: Element;
 };
 
+const chapterTransitions = new WeakMap<HTMLElement, ViewTransition>();
+
 const PAGE_DEFINITIONS: PageDefinition[] = [
   {
     root: '.pm-detail-page',
@@ -222,24 +224,14 @@ const setupTrack = (
         });
       };
 
-      const updatePalette = () => {
-        section.dataset.chapterTone = index % 2 === 0 ? 'paper' : 'ink';
-      };
-      const paletteChanged = previousIndex >= 0 && index % 2 !== previousIndex % 2;
-      const viewTransitionDocument = document as Document & {
-        startViewTransition?: (callback: () => void) => { finished?: Promise<void> };
-      };
-
-      if (animate && paletteChanged && viewTransitionDocument.startViewTransition) {
-        updateContent();
+      if (animate && previousIndex >= 0 && document.startViewTransition) {
         try {
-          viewTransitionDocument.startViewTransition.call(document, updatePalette);
+          chapterTransitions.set(section, document.startViewTransition(updateContent));
         } catch {
-          updatePalette();
+          updateContent();
         }
       } else {
         updateContent();
-        updatePalette();
       }
     };
 
@@ -591,7 +583,10 @@ const setupLandingTrackNavigation = (root: HTMLElement) => {
       ScrollTrigger.update();
     }
     if (target === contact) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+    const focusTarget = () => target.focus({ preventScroll: true });
+    const chapterTransition = target.inert && chapterTransitions.get(section);
+    if (chapterTransition) void chapterTransition.updateCallbackDone.then(focusTarget);
+    else focusTarget();
   };
 
   const queueNavigationDirection = (direction: 1 | -1) => {

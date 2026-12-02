@@ -65,7 +65,7 @@ const { content, contactCopy } = Astro.props;
               id={`pm-chapter-${chapter.id}`}
               class="pm-story-chapter"
               data-chapter-kind={chapter.kind}
-              data-chapter-tone={index % 2 === 0 ? 'paper' : 'ink'}
+              data-chapter-tone="paper"
               aria-labelledby={`pm-chapter-title-${chapter.id}`}
                 tabindex={chapter.kind === 'service' ? -1 : undefined}
             >
