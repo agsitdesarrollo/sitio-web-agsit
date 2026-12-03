@@ -763,7 +763,10 @@ const projectManagementDetailPages: Record<string, Record<SupportedLang, Project
             id: 'pmo', navLabel: 'PMO', kind: 'service', term: 'PMO',
             title: 'An office that connects the people leading your projects.',
             copy: 'A PMO, or project management office, brings project management together. AGSIT defines its responsibilities, ways of working, and progress information. Your company gains a point of coordination, and teams know what to report and who to turn to.',
-            video: pmoVideo,
+            video: {
+              src: '/assets/project-management/pmo-en.mp4',
+              poster: '/assets/project-management/pmo-en-poster.webp',
+            },
             imageAlt: 'Executive desk with a laptop and glass blocks that connect priorities, schedule, resources, risks, budget, and progress tracking to a central PMO',
           },
           {
