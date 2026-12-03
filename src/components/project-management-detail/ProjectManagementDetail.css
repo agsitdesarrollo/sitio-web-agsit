@@ -421,16 +421,8 @@ html:has(.pm-detail-page) .site-nav {
   letter-spacing: 0.1em;
 }
 
-.pm-chapter-count {
-  color: var(--pm-track-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
 .pm-chapter-copy h2 {
   grid-area: title;
-  max-width: 22ch;
   color: #fff;
   font-size: clamp(2rem, 3.3vw, 3.5rem);
   line-height: 0.98;
@@ -438,7 +430,6 @@ html:has(.pm-detail-page) .site-nav {
 
 .pm-chapter-copy > p {
   grid-area: copy;
-  max-width: 52ch;
   color: var(--pm-muted-ink);
   font-size: clamp(0.84rem, 1vw, 1rem);
   font-weight: 500;
@@ -574,14 +565,6 @@ html:has(.pm-detail-page) .site-nav {
   text-align: center;
 }
 
-.pm-story-chapter[data-chapter-kind='problem'] .pm-chapter-copy h2 {
-  max-width: 25ch;
-}
-
-.pm-story-chapter[data-chapter-kind='problem'] .pm-chapter-copy > p {
-  max-width: 58ch;
-}
-
 .pm-story-chapter[data-chapter-kind='outcomes'] .pm-chapter-copy {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'kicker' 'title' 'copy' 'includes';
@@ -590,7 +573,6 @@ html:has(.pm-detail-page) .site-nav {
   row-gap: clamp(10px, 1.7svh, 18px);
 }
 
-.pm-story-chapter[data-chapter-kind='outcomes'] .pm-chapter-copy > p,
 .pm-story-chapter[data-chapter-kind='outcomes'] .pm-chapter-outcomes {
   width: 100%;
   max-width: 62ch;
@@ -983,12 +965,7 @@ html:has(.pm-detail-page) .site-nav {
     font-size: 0.5rem;
   }
 
-  .pm-chapter-count {
-    font-size: 0.6rem;
-  }
-
   .pm-chapter-copy h2 {
-    max-width: 24ch;
     font-size: clamp(1.35rem, 5.8vw, 1.8rem);
     line-height: 0.96;
   }
@@ -1284,7 +1261,6 @@ html:has(.pm-detail-page) .site-nav {
   }
 
   .pm-chapter-copy h2 {
-    max-width: 32ch;
     font-size: clamp(1.02rem, 2.2vw, 1.3rem);
   }
 
@@ -1486,13 +1462,11 @@ html:has(.pm-detail-page) .site-nav {
   }
 
   .pm-chapter-copy h2 {
-    max-width: 24ch;
     font-size: min(clamp(1.5rem, 6.6vw, 3rem), 5.4svh);
     line-height: 1.04;
   }
 
   .pm-chapter-copy > p {
-    max-width: 60ch;
     font-size: clamp(0.92rem, min(3.8vw, 2.3svh), 1.08rem);
     line-height: 1.4;
   }
@@ -1529,14 +1503,6 @@ html:has(.pm-detail-page) .site-nav {
   .pm-chapter-visual span {
     padding: 12px;
     font-size: clamp(1.25rem, 4vw, 2rem);
-  }
-
-  .pm-story-chapter[data-chapter-kind='problem'] .pm-chapter-copy h2 {
-    max-width: 25ch;
-  }
-
-  .pm-story-chapter[data-chapter-kind='problem'] .pm-chapter-copy > p {
-    max-width: 58ch;
   }
 
   .pm-chapter-method-steps {
@@ -1719,7 +1685,6 @@ html:has(.pm-detail-page) .site-nav {
     padding-inline: 4px;
   }
 
-  .pm-story-chapter[data-chapter-kind='outcomes'] .pm-chapter-copy > p,
   .pm-story-chapter[data-chapter-kind='outcomes'] .pm-chapter-outcomes {
     max-width: 100%;
   }
@@ -1745,29 +1710,54 @@ html:has(.pm-detail-page) .site-nav {
   }
 
   .pm-experience-shell {
-    grid-template-columns: minmax(92px, 0.2fr) minmax(0, 0.8fr);
+    grid-template-columns: 38px minmax(0, 1fr);
     gap: 12px;
     height: calc(var(--pm-panel-h) - var(--nav-h) - 14px);
   }
 
   .pm-story-nav {
-    gap: 3px;
+    grid-column: 1;
+  }
+
+  .pm-story-nav-label,
+  .pm-story-nav a > span:last-child {
+    display: none;
+  }
+
+  .pm-story-nav ol::before {
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .pm-story-nav a {
-    min-height: 27px;
-    font-size: 0.64rem;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    min-height: clamp(24px, 8svh, 38px);
+  }
+
+  .pm-experience-display {
+    grid-column: 2;
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .pm-display-topline {
-    min-height: 25px;
-    padding-bottom: 5px;
-    font-size: 0.53rem;
+    display: none;
   }
 
   .pm-story-chapter {
     grid-template-rows: minmax(0, auto) minmax(64px, 0.44fr);
     gap: 5px;
+  }
+
+  .pm-story-chapter[data-chapter-kind='service'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: clamp(12px, 2.4vw, 24px);
+  }
+
+  .pm-story-chapter[data-chapter-kind='service'] .pm-chapter-copy {
+    align-self: center;
+    row-gap: 8px;
   }
 
   .pm-chapter-copy {
@@ -1814,6 +1804,7 @@ html:has(.pm-detail-page) .site-nav {
 }
 
 .pm-image-frame {
+  position: relative;
   display: grid;
   width: min(100cqw, calc(100cqh * 16 / 7));
   aspect-ratio: 16 / 7;
@@ -1824,10 +1815,15 @@ html:has(.pm-detail-page) .site-nav {
   color: var(--pm-track-accent);
 }
 
-.pm-image-frame img {
+.pm-image-frame :is(img, video) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.pm-image-frame video {
+  position: absolute;
+  inset: 0;
 }
 
 .pm-chapter-visual .pm-image-pending {

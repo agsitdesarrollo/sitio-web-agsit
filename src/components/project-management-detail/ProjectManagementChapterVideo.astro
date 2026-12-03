@@ -1,0 +1,101 @@
+---
+import type { ProjectManagementChapter } from '../../data/projectManagementDetail';
+
+type Props = NonNullable<ProjectManagementChapter['video']>;
+
+const { src, poster } = Astro.props;
+---
+
+<video
+  data-pm-chapter-video={src}
+  muted
+  loop
+  playsinline
+  webkit-playsinline
+  preload="metadata"
+  poster={poster}
+  aria-hidden="true"
+  tabindex="-1"
+></video>
+
+<style>
+  video {
+    pointer-events: none;
+  }
+
+  video::-webkit-media-controls-start-playback-button {
+    display: none;
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const watchPlayback = (video: HTMLVideoElement) => {
+    const chapter = video.closest<HTMLElement>('.pm-story-chapter');
+    const source = video.dataset.pmChapterVideo;
+    if (!chapter || !source || !('IntersectionObserver' in window)) return;
+
+    let inViewport = false;
+    let autoplayFailed = false;
+
+    const showPoster = () => {
+      video.pause();
+      if (!video.hasAttribute('src')) return;
+      video.removeAttribute('src');
+      video.load();
+    };
+
+    const updatePlayback = () => {
+      if (reducedMotion.matches || autoplayFailed) {
+        showPoster();
+        return;
+      }
+
+      // Slides share a pinned position, so inactive chapters can also intersect.
+      if (!inViewport || chapter.inert) {
+        video.pause();
+        return;
+      }
+
+      video.muted = true;
+      if (!video.hasAttribute('src')) video.src = source;
+      void video.play().catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+        autoplayFailed = true;
+        showPoster();
+      });
+    };
+
+    const viewportObserver = new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting && entry.intersectionRatio > 0;
+      updatePlayback();
+    }, { threshold: [0, 0.01] });
+    const chapterObserver = new MutationObserver(updatePlayback);
+
+    viewportObserver.observe(video);
+    chapterObserver.observe(chapter, { attributes: true, attributeFilter: ['inert'] });
+    reducedMotion.addEventListener('change', updatePlayback);
+
+    return () => {
+      viewportObserver.disconnect();
+      chapterObserver.disconnect();
+      reducedMotion.removeEventListener('change', updatePlayback);
+      video.pause();
+    };
+  };
+
+  let cleanup: Array<ReturnType<typeof watchPlayback>> = [];
+  const stop = () => {
+    cleanup.forEach((unwatch) => unwatch?.());
+    cleanup = [];
+  };
+  const initialize = () => {
+    stop();
+    cleanup = Array.from(document.querySelectorAll<HTMLVideoElement>('[data-pm-chapter-video]'), watchPlayback);
+  };
+
+  initialize();
+  document.addEventListener('astro:page-load', initialize);
+  document.addEventListener('astro:before-swap', stop);
+</script>

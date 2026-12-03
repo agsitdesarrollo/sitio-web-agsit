@@ -14,6 +14,7 @@ export type ProjectManagementChapter = {
   imageAlt?: string;
   imageStatus?: 'pending' | 'ready';
   imageSrc?: string;
+  video?: { src: string; poster: string };
 };
 
 export type ProjectManagementDetailContent = {
@@ -33,6 +34,10 @@ export type ProjectManagementDetailContent = {
 };
 
 const origin = 'https://agsit.com.mx';
+const pmoVideo = {
+  src: '/assets/project-management/pmo.mp4',
+  poster: '/assets/project-management/pmo-poster.webp',
+};
 
 const projectManagementDetailPages: Record<string, Record<SupportedLang, ProjectManagementDetailContent>> = {
   'assessment-maturity': {
@@ -676,8 +681,8 @@ const projectManagementDetailPages: Record<string, Record<SupportedLang, Project
             id: 'pmo', navLabel: 'PMO', kind: 'service', term: 'PMO',
             title: 'Una oficina que conecta a quienes dirigen los proyectos.',
             copy: 'Una PMO es la función que reúne y organiza la gestión de proyectos. AGSIT define sus responsabilidades, formas de trabajo e información de seguimiento. Así, tu empresa cuenta con un punto de coordinación y los equipos saben qué reportar y a quién acudir.',
-            imageStatus: 'pending',
-            imageAlt: 'Espacio reservado: equipo coordinando el seguimiento de proyectos desde una PMO',
+            video: pmoVideo,
+            imageAlt: 'Escritorio ejecutivo con una laptop y bloques de vidrio que conectan prioridades, cronograma, recursos, riesgos, presupuesto y seguimiento a una PMO central',
           },
           {
             id: 'project-governance', navLabel: 'Proy.', kind: 'service', term: 'Project Governance',
@@ -758,8 +763,8 @@ const projectManagementDetailPages: Record<string, Record<SupportedLang, Project
             id: 'pmo', navLabel: 'PMO', kind: 'service', term: 'PMO',
             title: 'An office that connects the people leading your projects.',
             copy: 'A PMO, or project management office, brings project management together. AGSIT defines its responsibilities, ways of working, and progress information. Your company gains a point of coordination, and teams know what to report and who to turn to.',
-            imageStatus: 'pending',
-            imageAlt: 'Reserved space: a team coordinating project reviews through a PMO',
+            video: pmoVideo,
+            imageAlt: 'Executive desk with a laptop and glass blocks that connect priorities, schedule, resources, risks, budget, and progress tracking to a central PMO',
           },
           {
             id: 'project-governance', navLabel: 'Proj.', kind: 'service', term: 'Project Governance',

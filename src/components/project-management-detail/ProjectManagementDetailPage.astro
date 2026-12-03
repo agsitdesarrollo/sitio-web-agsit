@@ -3,6 +3,7 @@ import type { ContactCopy } from '../../data/contact';
 import type { ProjectManagementDetailContent } from '../../data/projectManagementDetail';
 import FinalContactSection from '../final-contact/FinalContactSection.astro';
 import ServiceSlidesController from '../service-slides/ServiceSlidesController.astro';
+import ProjectManagementChapterVideo from './ProjectManagementChapterVideo.astro';
 import './ProjectManagementDetail.css';
 
 type Props = {
@@ -44,7 +45,7 @@ const { content, contactCopy } = Astro.props;
           <ol>
             {content.story.chapters.map((chapter, index) => (
               <li>
-                <a href={`#pm-chapter-${chapter.id}`} data-service-chapter-link data-service-chapter-index={index}>
+                <a href={`#pm-chapter-${chapter.id}`} aria-label={chapter.navLabel} data-service-chapter-link data-service-chapter-index={index}>
                   <span class="pm-story-nav-node" aria-hidden="true"></span>
                   <span>{chapter.navLabel}</span>
                 </a>
@@ -60,7 +61,7 @@ const { content, contactCopy } = Astro.props;
           <span>{content.hero.visualLabel}</span>
         </div>
         <div class="pm-story-chapters">
-          {content.story.chapters.map((chapter, index) => (
+          {content.story.chapters.map((chapter) => (
             <article
               id={`pm-chapter-${chapter.id}`}
               class="pm-story-chapter"
@@ -72,7 +73,6 @@ const { content, contactCopy } = Astro.props;
               <div class="pm-chapter-copy">
                 <div class="pm-chapter-kicker">
                   <span class="pm-term">{chapter.term}</span>
-                  <span class="pm-chapter-count">{String(index + 1).padStart(2, '0')} / {String(content.story.chapters.length).padStart(2, '0')}</span>
                 </div>
                 <h2 id={`pm-chapter-title-${chapter.id}`}>{chapter.title}</h2>
                 <p>{chapter.copy}</p>
@@ -100,9 +100,11 @@ const { content, contactCopy } = Astro.props;
                 )}
               </div>
               {chapter.kind === 'service' && (
-                <figure class="pm-chapter-visual" data-image-status={chapter.imageStatus} aria-label={chapter.imageAlt}>
+                <figure class="pm-chapter-visual" data-image-status={chapter.video ? 'ready' : chapter.imageStatus} aria-label={chapter.imageAlt}>
                   <div class="pm-image-frame">
-                    {chapter.imageStatus === 'ready' && chapter.imageSrc ? (
+                    {chapter.video ? (
+                      <ProjectManagementChapterVideo {...chapter.video} />
+                    ) : chapter.imageStatus === 'ready' && chapter.imageSrc ? (
                       <img src={chapter.imageSrc} alt={chapter.imageAlt} width="1600" height="700" loading="lazy" />
                     ) : (
                       <span class="pm-image-pending">pending · {chapter.term}</span>
